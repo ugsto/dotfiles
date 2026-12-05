@@ -12,7 +12,7 @@
         CustomBrowserLocation = "${config.home.homeDirectory}/.config/net.imput.helium/NativeMessagingHosts";
         UseCustomBrowser = true;
       };
-      FdoSecrets.Enabled = true;
+      FdoSecrets.Enabled = false;
       GUI = {
         AdvancedSettings = true;
         ApplicationTheme = "dark";
