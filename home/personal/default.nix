@@ -16,7 +16,6 @@
     zbar
     tor
     torsocks
-    zotero
     pkgs-unstable.aseprite
     pkgs-unstable.gimp
     pkgs-unstable.freecad
@@ -29,7 +28,7 @@
     pkgs-unstable.tor-browser
     pkgs-unstable.arduino
     pkgs-unstable.blender
-    pkgs-unstable.openscad-unstable
+    openscad
     pkgs-unstable.openutau
     pkgs-custom.grayjay
     pkgs-custom.solidcraft
@@ -44,6 +43,7 @@
     packages = [
       "com.bambulab.BambuStudio"
       "org.skytemple.SkyTemple"
+      "org.zotero.Zotero"
       "io.github.marco_calautti.DeltaPatcher"
     ];
     remotes = [
