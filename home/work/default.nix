@@ -27,10 +27,5 @@
     pkgs-custom.mgccli
     pkgs-custom.argocd-agentctl
     pkgs-custom.drawio-cli
-    bicep
-    pkgs-unstable.antigravity-cli
-    (pkgs-unstable.google-cloud-sdk.withExtraComponents [
-      pkgs-unstable.google-cloud-sdk.components.gke-gcloud-auth-plugin
-    ])
   ];
 }
