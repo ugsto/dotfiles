@@ -10,6 +10,7 @@ let
   claude = config.programs.claude-code;
   inherit (import ./agent-sources.nix pkgs)
     caveman
+    engineer-100x
     mattpocock-skills
     ponytail
     rtkContext
@@ -30,6 +31,7 @@ let
     skillsIn claude.skills
     // skillsIn "${caveman}/skills"
     // skillsIn "${ponytail}/skills"
+    // skillsIn "${engineer-100x}/skills"
     // lib.listToAttrs (
       map (path: lib.nameValuePair (baseNameOf path) "${mattpocock-skills}/${path}") mattpocockSkills
     );

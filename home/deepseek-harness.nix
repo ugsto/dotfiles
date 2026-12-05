@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (import ./agent-sources.nix pkgs) caveman mattpocock-skills ponytail;
+  inherit (import ./agent-sources.nix pkgs) caveman engineer-100x mattpocock-skills ponytail;
 
   skillsIn =
     dir:
@@ -266,6 +266,7 @@ in
   }
   // skillsOf caveman
   // skillsOf ponytail
+  // skillsOf engineer-100x
   // mattpocockSkillFiles
   // lib.listToAttrs (
     map

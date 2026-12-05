@@ -7,6 +7,7 @@ let
   inherit (import ./agent-sources.nix pkgs)
     caveman
     ponytail
+    engineer-100x
     mattpocock-skills
     rtkContext
     ;
@@ -33,7 +34,10 @@ let
 in
 {
   home = {
-    packages = with pkgs-unstable; [
+    packages = [
+      # CLI the 100x skills call; reads its code from the pinned store source and keeps state in ~/.100x.
+      (pkgs.writeShellScriptBin "100x" "exec ${pkgs.nodejs}/bin/node ${engineer-100x}/bin/100x.mjs \"\$@\"")
+    ] ++ (with pkgs-unstable; [
       rtk
       codegraph
       rust-analyzer
@@ -42,7 +46,7 @@ in
       nixd
       ccusage
       ast-grep
-    ];
+    ]);
 
     sessionVariables = telemetryOff;
 
@@ -84,6 +88,7 @@ in
     plugins = [
       caveman
       ponytail
+      engineer-100x
       mattpocock-skills
       "${claude-plugins-official}/plugins/rust-analyzer-lsp"
       "${claude-plugins-official}/plugins/typescript-lsp"

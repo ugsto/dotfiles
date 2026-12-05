@@ -22,6 +22,12 @@ pkgs: {
     rev = "9b58c1ffb790c075ca32e70a89cf1d80588f4abf"; # v5.1.0
     hash = "sha256-S2gHV4/c8XPDqpf0jS8Q5r22//6skZjITf2T9CVhVRE=";
   };
+  engineer-100x = pkgs.fetchFromGitHub {
+    owner = "DeadInternetStudios";
+    repo = "100x-engineer-skill";
+    rev = "a65f812e9fc5bf95b8005aeac88fee32c2b7aee1"; # v0.1.4
+    hash = "sha256-5GKASP/dQPsaaKBhdkOXN91mWi8et1VnQgbmfdkF2as=";
+  };
   mattpocock-skills = pkgs.fetchFromGitHub {
     owner = "mattpocock";
     repo = "skills";
