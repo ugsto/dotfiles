@@ -11,6 +11,7 @@ let
   menu = "${noctalia} panel-toggle launcher";
   clipboard = "${noctalia} panel-toggle clipboard";
   print = "${noctalia} screenshot-region";
+  record = "${noctalia} plugin noctalia/screen_recorder:service all toggle";
 
   modifier = "Mod4";
 in
@@ -85,6 +86,7 @@ in
           "${modifier}+Shift+l" = "move right";
           "${modifier}+g" = "exec ${noctalia} session lock";
           "Print" = "exec ${print}";
+          "Shift+Print" = "exec ${record}";
         }
         // (builtins.listToAttrs (
           builtins.genList (

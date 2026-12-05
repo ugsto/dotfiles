@@ -42,6 +42,7 @@
       terragrunt
 
       unzip
+      gpu-screen-recorder
 
       slack
       glab

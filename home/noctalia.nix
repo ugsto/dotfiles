@@ -87,7 +87,10 @@
         ];
       };
 
-      plugins.enabled = [ "felipeartur/ai-usagebar" ];
+      plugins.enabled = [
+        "felipeartur/ai-usagebar"
+        "noctalia/screen_recorder"
+      ];
 
       plugin_settings."felipeartur/ai-usagebar" = {
         refresh_minutes = 5;
