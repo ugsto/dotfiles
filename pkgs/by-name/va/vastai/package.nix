@@ -58,6 +58,11 @@ python3.pkgs.buildPythonApplication rec {
     python3.pkgs.transformers
   ];
 
+  makeWrapperArgs = [
+    "--unset"
+    "PYTHONPATH"
+  ];
+
   doCheck = false;
 
   meta = with lib; {
