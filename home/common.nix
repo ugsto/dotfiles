@@ -19,7 +19,6 @@
     ./librewolf.nix
     ./matrix.nix
     ./obs.nix
-    ./openlogi.nix
     ./sops.nix
     ./shell/starship.nix
     ./syncthing.nix
