@@ -31,7 +31,6 @@
     pkgs-unstable.blender
     pkgs-unstable.openscad-unstable
     pkgs-unstable.openutau
-    pkgs-custom.affine
     pkgs-custom.grayjay
     pkgs-custom.solidcraft
     (pkgs-unstable.python3.withPackages (ps: [

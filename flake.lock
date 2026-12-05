@@ -1,22 +1,5 @@
 {
   "nodes": {
-    "affine-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1795467117,
-        "narHash": "sha256-k5RpPkiUvugO9BynufjmhFwG9RcBJtXDWPnX+Fwh7VE=",
-        "ref": "feat/workspace-graph-view",
-        "rev": "f54683bb9e1bceb88dd5143a4bdc27b5ca22d42f",
-        "revCount": 11607,
-        "type": "git",
-        "url": "file:///home/kurisu/Gits/AFFiNE"
-      },
-      "original": {
-        "ref": "feat/workspace-graph-view",
-        "type": "git",
-        "url": "file:///home/kurisu/Gits/AFFiNE"
-      }
-    },
     "catppuccin": {
       "inputs": {
         "nixpkgs": "nixpkgs_2"
@@ -385,7 +368,6 @@
     },
     "root": {
       "inputs": {
-        "affine-src": "affine-src",
         "catppuccin": "catppuccin",
         "disko": "disko",
         "home-manager": "home-manager",

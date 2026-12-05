@@ -26,11 +26,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko.url = "github:nix-community/disko";
-    # local AFFiNE fork; bump with `nix flake update affine-src`
-    affine-src = {
-      url = "git+file:///home/kurisu/Gits/AFFiNE?ref=feat/workspace-graph-view";
-      flake = false;
-    };
   };
 
   nixConfig = {
@@ -113,9 +108,6 @@
         helium = pkgs.callPackage ./pkgs/by-name/he/helium/package.nix { };
         omnigent = pkgs.callPackage ./pkgs/by-name/om/omnigent/package.nix { };
         argocd-agentctl = pkgs.callPackage ./pkgs/by-name/ar/argocd-agentctl/package.nix { };
-        affine = pkgs-unstable.callPackage ./pkgs/by-name/af/affine/package.nix {
-          affine-src = inputs.affine-src;
-        };
         affine-mcp-server = pkgs.callPackage ./pkgs/by-name/af/affine-mcp-server/package.nix { };
         solidcraft = pkgs.callPackage ./pkgs/by-name/so/solidcraft/package.nix { };
         drawio-cli = pkgs.callPackage ./pkgs/by-name/dr/drawio-cli/package.nix {
@@ -126,8 +118,6 @@
     in
     {
       formatter.${system} = pkgs.nixfmt;
-
-      packages.${system}.affine = pkgs-custom.affine;
 
       nixosConfigurations =
         let
