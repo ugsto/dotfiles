@@ -31,7 +31,6 @@
       url = "git+file:///home/kurisu/Gits/AFFiNE?ref=feat/workspace-graph-view";
       flake = false;
     };
-    ai-jail.url = "github:akitaonrails/ai-jail/1a51f003f5d1a9df9970c56fb1f0855dd9125943";
   };
 
   nixConfig = {
@@ -101,9 +100,10 @@
           })
         ];
       };
-      theme = import ./home/theme.nix;
+      theme = import ./home/desktop/theme.nix;
       pkgs-custom = {
         nvim = inputs.nvim.packages.${system}.default;
+        ai-jail = pkgs.callPackage ./pkgs/by-name/ai/ai-jail/package.nix { };
         ai-usagebar = pkgs.callPackage ./pkgs/by-name/ai/ai-usagebar/package.nix { };
         betterbird = pkgs.callPackage ./pkgs/by-name/be/betterbird/package.nix { };
         grayjay = pkgs.callPackage ./pkgs/by-name/gr/grayjay/package.nix { };
@@ -119,7 +119,9 @@
         };
         affine-mcp-server = pkgs.callPackage ./pkgs/by-name/af/affine-mcp-server/package.nix { };
         solidcraft = pkgs.callPackage ./pkgs/by-name/so/solidcraft/package.nix { };
-        drawio-cli = pkgs.callPackage ./pkgs/by-name/dr/drawio-cli/package.nix { inherit (pkgs-unstable) drawio; };
+        drawio-cli = pkgs.callPackage ./pkgs/by-name/dr/drawio-cli/package.nix {
+          inherit (pkgs-unstable) drawio;
+        };
         mcp-remote = pkgs.callPackage ./pkgs/by-name/mc/mcp-remote/package.nix { };
       };
     in
@@ -254,10 +256,9 @@
               ];
             };
         in
-        rec {
-          personal = mkHomeConfiguration ./home/profiles/personal.nix;
-          professional = mkHomeConfiguration ./home/profiles/professional.nix;
-          ${username} = personal;
+        {
+          personal = mkHomeConfiguration ./home/personal;
+          work = mkHomeConfiguration ./home/work;
         };
 
       devShells.${system}.default = pkgs.mkShell {

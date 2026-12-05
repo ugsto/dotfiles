@@ -24,12 +24,12 @@ Os alvos atuais são:
 | NixOS | `steins-gate` | Computador pessoal atual, com hardware AMD (ainda sem Disko/LUKS; ver [planejamento de reinstalação](#reinstalar-o-steins-gate-com-disko-e-luks)) |
 | NixOS | `andrebortoli-workstation` | Workstation profissional, Intel, Disko, LUKS e Btrfs |
 | Home Manager | `personal` | Perfil pessoal |
-| Home Manager | `professional` | Perfil profissional |
+| Home Manager | `work` | Perfil profissional |
 
-Os perfis `personal` e `professional` compartilham a base, mas o pessoal
-adiciona gaming e Flatpaks voltados a hobbies, enquanto o profissional mantém
-as ferramentas de trabalho e o `antigravity-cli`. A separação permite que eles
-evoluam de forma independente.
+O perfil `personal` reúne jogos, impressão 3D, ferramentas criativas e
+o fork local do AFFiNE. O perfil `work` reúne ferramentas de cloud,
+Kubernetes, segurança de containers e colaboração. Ambos usam o mesmo
+desktop, shell e ferramentas de desenvolvimento de uso geral.
 
 O host pessoal usa apenas o cliente NetBird `wt0`; a workstation profissional
 usa `wt0` e `wt1`. O firewall bloqueia conexões de entrada por padrão e o SSH
@@ -42,21 +42,19 @@ permanece desativado.
 ├── flake.nix
 ├── flake.lock
 ├── home/
-│   ├── common.nix                 # Configuração compartilhada
-│   ├── profiles/
-│   │   ├── personal.nix           # Perfil Home Manager pessoal
-│   │   └── professional.nix       # Perfil Home Manager profissional
-│   ├── sway.nix
-│   ├── noctalia.nix
-│   ├── wofi.nix
-│   ├── sops.nix
-│   └── ...
+│   ├── common.nix                 # Base dos dois perfis
+│   ├── personal/                  # Jogos, criação e impressão 3D
+│   ├── work/                      # Cloud, Kubernetes e colaboração
+│   ├── agents/                    # Claude Code, Codex e skills
+│   ├── desktop/                   # Sway, Noctalia, tema e wallpapers
+│   ├── shell/                     # Bash, Starship e tmux
+│   └── sops.nix
 ├── pkgs/                          # Pacotes e configuração do Neovim
 ├── secrets/
 │   └── secret.yaml                # Segredos criptografados pelo SOPS
 └── system/
     ├── configuration.nix          # Base do sistema
-    ├── hardware-configuration.nix
+    ├── hardware-configuration-steins-gate.nix
     ├── hardware-configuration-andrebortoli-workstation.nix
     ├── disko-andrebortoli-workstation.nix # Particionamento, LUKS e Btrfs
     └── storage-btrfs.nix          # Snapshots, scrub e trim
@@ -307,7 +305,7 @@ Ative o perfil adequado:
 nix run .#homeConfigurations.personal.activationPackage
 
 # Computador profissional
-nix run .#homeConfigurations.professional.activationPackage
+nix run .#homeConfigurations.work.activationPackage
 ```
 
 Durante a primeira execução, o Nix pode perguntar se deve aceitar as
@@ -317,7 +315,7 @@ configuração declarada pelo flake:
 
 ```bash
 NIX_CONFIG="accept-flake-config = true" nix run \
-  .#homeConfigurations.professional.activationPackage
+  .#homeConfigurations.work.activationPackage
 ```
 
 O Home Manager cria os arquivos em `~/.config`, instala os programas pessoais
@@ -353,9 +351,6 @@ Por isso, ao instalar uma máquina nova:
 1. `nixos-install --flake ...#HOST` instala o sistema;
 2. `nix run .#homeConfigurations.PROFILE.activationPackage` instala o ambiente
    pessoal.
-
-O alias antigo `homeConfigurations.kurisu` continua disponível, mas os nomes
-recomendados são `personal` e `professional`.
 
 ## Operação diária
 
@@ -393,7 +388,7 @@ executado separadamente e somente durante uma instalação/reinstalação.
 
 ```bash
 nix run .#homeConfigurations.personal.activationPackage
-nix run .#homeConfigurations.professional.activationPackage
+nix run .#homeConfigurations.work.activationPackage
 ```
 
 Normalmente só o perfil correspondente à máquina deve ser ativado.
@@ -561,37 +556,11 @@ módulo de manutenção.
 
 ### Organizar os perfis Home Manager
 
-Configurações comuns devem ficar em [`home/common.nix`](home/common.nix).
-Configurações específicas ficam em:
-
-- [`home/profiles/personal.nix`](home/profiles/personal.nix);
-- [`home/profiles/professional.nix`](home/profiles/professional.nix).
-
-Exemplo de programa somente no perfil profissional:
-
-```nix
-{
-  pkgs,
-  ...
-}:
-{
-  home.packages = [ pkgs.algum-programa ];
-}
-```
-
-Para adicionar um módulo específico, inclua-o apenas no perfil desejado:
-
-```nix
-imports = [
-  ../common.nix
-  ../sway.nix
-  ../modulo-profissional.nix
-];
-```
-
-Evite duplicar configurações compartilhadas entre os dois perfis. O arquivo
-`home/personal.nix` na raiz existe apenas como compatibilidade e importa o
-perfil pessoal novo.
+Declare pacotes de uso geral em [`home/common.nix`](home/common.nix).
+Adicione ferramentas específicas em [`home/personal/default.nix`](home/personal/default.nix)
+ou [`home/work/default.nix`](home/work/default.nix). Cada perfil importa a
+base comum e seus próprios módulos. Para adicionar uma configuração
+exclusiva, crie o módulo no diretório do perfil e inclua-o em `imports`.
 
 ## SOPS e age
 
@@ -639,7 +608,7 @@ ser autenticado/provisionado antes de depender do login automático.
 Antes de commitar alterações:
 
 ```bash
-nixfmt --check flake.nix home/*.nix home/profiles/*.nix system/*.nix
+git ls-files -z -- flake.nix 'home/*.nix' 'system/*.nix' | xargs -0 nixfmt --check
 git diff --check
 nix flake check --no-build
 ```
@@ -852,7 +821,7 @@ novamente o flake:
 
 ```bash
 NIX_CONFIG="accept-flake-config = true" nix run \
-  .#homeConfigurations.professional.activationPackage
+  .#homeConfigurations.work.activationPackage
 ```
 
 ### Reinstalar o sistema
@@ -897,9 +866,9 @@ Depois do primeiro boot:
 ```bash
 cd /tmp/dotfiles
 NIX_CONFIG="accept-flake-config = true" nix run \
-  .#homeConfigurations.professional.activationPackage
+  .#homeConfigurations.work.activationPackage
 ```
 
 Para o computador pessoal, use `steins-gate` no alvo NixOS e `personal` no
 alvo Home Manager. Para a workstation profissional, use
-`andrebortoli-workstation` e `professional`.
+`andrebortoli-workstation` e `work`.
