@@ -105,6 +105,11 @@ in
       oauth.clientId = "affine-mcp";
     };
 
+    mcpServers.openpencil = {
+      type = "http";
+      url = "https://openpencil.lab.bortoli.phd/mcp";
+    };
+
     lspServers.nix = {
       command = "nixd";
       extensionToLanguage.".nix" = "nix";

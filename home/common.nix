@@ -1,4 +1,5 @@
 {
+  config,
   pkgs,
   username,
   pkgs-unstable,
@@ -68,7 +69,6 @@
       pkgs-unstable.devenv
       pkgs-unstable.nodejs
       pkgs-unstable.bubblewrap
-      pkgs-unstable.opencode
       pkgs-unstable.yq-go
       (pkgs.symlinkJoin {
         name = "element-desktop-keepassxc";
@@ -115,4 +115,14 @@
 
   programs.fzf.enableBashIntegration = true;
   programs.home-manager.enable = true;
+
+  programs.opencode = {
+    enable = true;
+    package = pkgs-unstable.opencode;
+    settings.mcp.servers.openpencil = {
+      type = "remote";
+      inherit (config.programs.claude-code.mcpServers.openpencil) url;
+      protocol = "legacy";
+    };
+  };
 }
