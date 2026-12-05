@@ -109,8 +109,6 @@
       pkgs-custom.helium
       pkgs-custom.solidcraft
       pkgs-custom.drawio-cli
-      pkgs-custom.deepseek-harness
-      pkgs-custom.orca
       pkgs-custom.omnigent
       pkgs-custom.argocd-agentctl
       pkgs-custom.affine-mcp-server
@@ -185,7 +183,6 @@
     ./bash.nix
     ./claude-code.nix
     ./codex.nix
-    ./deepseek-harness.nix
     ./chromium.nix
     ./gammastep.nix
     ./keepassxc.nix

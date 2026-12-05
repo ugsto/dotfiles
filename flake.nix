@@ -112,8 +112,6 @@
         mgccli = pkgs.callPackage ./pkgs/by-name/mg/mgccli/package.nix { };
         helium = pkgs.callPackage ./pkgs/by-name/he/helium/package.nix { };
         openlogi = pkgs.callPackage ./pkgs/by-name/op/openlogi/package.nix { };
-        deepseek-harness = pkgs.callPackage ./pkgs/by-name/de/deepseek-harness/package.nix { };
-        orca = pkgs.callPackage ./pkgs/by-name/or/orca/package.nix { };
         omnigent = pkgs.callPackage ./pkgs/by-name/om/omnigent/package.nix { };
         argocd-agentctl = pkgs.callPackage ./pkgs/by-name/ar/argocd-agentctl/package.nix { };
         affine = pkgs-unstable.callPackage ./pkgs/by-name/af/affine/package.nix {
