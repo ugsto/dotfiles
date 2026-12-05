@@ -79,7 +79,7 @@
             --add-flags "--password-store=gnome-libsecret"
         '';
       })
-      pkgs-unstable.t3code
+      pkgs-unstable.antigravity-cli
 
       pkgs-custom.nvim
       pkgs-custom.betterbird
