@@ -37,7 +37,7 @@
       libreoffice
       zoom-us
       yazi
-      drawio
+      pkgs-unstable.drawio
       hcloud
       terragrunt
 
@@ -46,6 +46,8 @@
 
       slack
       glab
+      pkgs-unstable.kaggle
+      pkgs-unstable.gh
       trivy
       crane
 
@@ -94,7 +96,7 @@
         pkgs-unstable.google-cloud-sdk.components.gke-gcloud-auth-plugin
       ])
       pkgs-unstable.t3code
-      pkgs-unstable.affine
+      pkgs-custom.affine
 
       pkgs-custom.nvim
       pkgs-custom.betterbird
@@ -105,6 +107,8 @@
       pkgs-custom.openlogi
       pkgs-custom.ai-usagebar
       pkgs-custom.helium
+      pkgs-custom.solidcraft
+      pkgs-custom.drawio-cli
       pkgs-custom.deepseek-harness
       pkgs-custom.orca
       pkgs-custom.omnigent
