@@ -34,10 +34,6 @@
     enabled = true
     api_key = "${config.sops.placeholder.deepseek_api_key}"
 
-    [minimax]
-    enabled = true
-    api_key = "${config.sops.placeholder.minimax_api_key}"
-
     [openrouter]
     enabled = true
     api_key = "${config.sops.placeholder.openrouter_api_key}"
