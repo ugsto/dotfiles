@@ -12,6 +12,7 @@
     ./desktop/sway.nix
     ./activitywatch.nix
     ./shell/bash.nix
+    ./agents/antigravity.nix
     ./agents/claude-code.nix
     ./agents/codex.nix
     ./chromium.nix
@@ -79,7 +80,6 @@
             --add-flags "--password-store=gnome-libsecret"
         '';
       })
-      pkgs-unstable.antigravity-cli
 
       pkgs-custom.nvim
       pkgs-custom.betterbird
