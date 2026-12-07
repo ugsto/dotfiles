@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
   # Runtime needs only the production dependencies next to dist/.
   installPhase = ''
     runHook preInstall
-    pnpm prune --prod --ignore-scripts
+    pnpm install --prod --offline --ignore-scripts --frozen-lockfile
     mkdir -p $out/lib/mcp-remote $out/bin
     cp -r dist node_modules package.json $out/lib/mcp-remote/
     for b in proxy client; do
