@@ -1,4 +1,5 @@
 {
+  pkgs,
   pkgs-unstable,
   config,
   lib,
@@ -21,11 +22,44 @@ let
 
   allNetbirdClients = commonNetbirdClients ++ netbirdClients;
 
+  mkClientWrapper =
+    clientName:
+    let
+      clientCfg = config.services.netbird.clients.${clientName};
+      clientEnvWithoutConfig = lib.removeAttrs clientCfg.environment [ "NB_CONFIG" ];
+      exportLines = lib.concatStringsSep "\n" (
+        lib.mapAttrsToList (key: value: ''
+          if [[ ! -v ${key} ]]; then
+            export ${key}=${lib.escapeShellArg value}
+          fi
+        '') clientEnvWithoutConfig
+      );
+    in
+    pkgs.writeShellApplication {
+      name = "netbird-${clientName}";
+      text = ''
+        ${exportLines}
+
+        if [[ "''${1-}" == "service" && ! -v NB_CONFIG ]]; then
+          export NB_CONFIG=${lib.escapeShellArg clientCfg.environment.NB_CONFIG}
+        fi
+
+        exec ${lib.escapeShellArg (lib.getExe config.services.netbird.package)} "$@"
+      '';
+    };
+
+  mkDaemonService =
+    client:
+    lib.nameValuePair "netbird-${client.name}" {
+      environment.NB_CONFIG = config.services.netbird.clients.${client.name}.environment.NB_CONFIG;
+    };
+
   mkUpService =
     client:
     let
       netbirdUnit = "netbird-${client.name}";
       managementUrlFile = config.sops.secrets.${client.managementUrlSecret}.path;
+      clientWrapper = config.services.netbird.clients.${client.name}.wrapper;
     in
     lib.nameValuePair "${netbirdUnit}-up" {
       description = "Bring up NetBird client ${client.name}";
@@ -64,7 +98,7 @@ let
           )"
         ''}
 
-        exec /run/current-system/sw/bin/netbird-${client.name} up
+        exec ${lib.escapeShellArg (lib.getExe clientWrapper)} up
       '';
     };
 in
@@ -96,10 +130,20 @@ in
       ui.enable = false;
       package = pkgs-unstable.netbird;
       clients = lib.listToAttrs (
-        map (client: lib.nameValuePair client.name client.settings) allNetbirdClients
+        map (
+          client:
+          lib.nameValuePair client.name (
+            client.settings
+            // {
+              wrapper = lib.mkForce (mkClientWrapper client.name);
+            }
+          )
+        ) allNetbirdClients
       );
     };
   };
 
-  systemd.services = lib.listToAttrs (map mkUpService allNetbirdClients);
+  systemd.services = lib.listToAttrs (
+    (map mkDaemonService allNetbirdClients) ++ (map mkUpService allNetbirdClients)
+  );
 }
