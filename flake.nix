@@ -169,16 +169,6 @@
             storageModule = ./system/storage-btrfs.nix;
             videoDrivers = [ "amdgpu" ];
             extraModules = [ ./system/ollama.nix ];
-            netbirdClients = [
-              {
-                name = "wt0";
-                settings = {
-                  port = 51821;
-                };
-                managementUrlSecret = "netbird_wt0_management_url";
-                setupKeyFile = "/var/lib/netbird-wt0.key";
-              }
-            ];
           };
           andrebortoli-workstation = mkConfiguration {
             hostName = "andrebortoli-workstation";
@@ -187,14 +177,6 @@
             storageModule = ./system/storage-btrfs.nix;
             videoDrivers = [ "modesetting" ];
             netbirdClients = [
-              {
-                name = "wt0";
-                settings = {
-                  port = 51821;
-                };
-                managementUrlSecret = "netbird_wt0_management_url";
-                setupKeyFile = "/var/lib/netbird-wt0.key";
-              }
               {
                 name = "wt1";
                 settings = {

@@ -8,6 +8,19 @@
   ...
 }:
 let
+  commonNetbirdClients = [
+    {
+      name = "wt0";
+      settings = {
+        port = 51821;
+      };
+      managementUrlSecret = "netbird_wt0_management_url";
+      setupKeyFile = "/var/lib/netbird-wt0.key";
+    }
+  ];
+
+  allNetbirdClients = commonNetbirdClients ++ netbirdClients;
+
   mkUpService =
     client:
     let
@@ -60,7 +73,7 @@ in
     age.keyFile = "/home/${username}/.config/sops/age/keys.txt";
     defaultSopsFile = ../secrets/secret.yaml;
 
-    secrets = lib.genAttrs (map (client: client.managementUrlSecret) netbirdClients) (_: { });
+    secrets = lib.genAttrs (map (client: client.managementUrlSecret) allNetbirdClients) (_: { });
   };
 
   systemd.tmpfiles.rules = [
@@ -83,10 +96,10 @@ in
       ui.enable = false;
       package = pkgs-unstable.netbird;
       clients = lib.listToAttrs (
-        map (client: lib.nameValuePair client.name client.settings) netbirdClients
+        map (client: lib.nameValuePair client.name client.settings) allNetbirdClients
       );
     };
   };
 
-  systemd.services = lib.listToAttrs (map mkUpService netbirdClients);
+  systemd.services = lib.listToAttrs (map mkUpService allNetbirdClients);
 }
