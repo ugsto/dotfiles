@@ -78,15 +78,17 @@ in
       <!-- CODEGRAPH_END -->
     '';
 
-    plugins = [
-      caveman
-      ponytail
-      engineer-100x
-      mattpocock-skills
-      "${claude-plugins-official}/plugins/rust-analyzer-lsp"
-      "${claude-plugins-official}/plugins/typescript-lsp"
-      "${claude-plugins-official}/plugins/pyright-lsp"
-    ];
+    plugins = {
+      inherit
+        caveman
+        ponytail
+        engineer-100x
+        mattpocock-skills
+        ;
+      rust-analyzer-lsp = "${claude-plugins-official}/plugins/rust-analyzer-lsp";
+      typescript-lsp = "${claude-plugins-official}/plugins/typescript-lsp";
+      pyright-lsp = "${claude-plugins-official}/plugins/pyright-lsp";
+    };
 
     mcpServers.codegraph = {
       type = "stdio";

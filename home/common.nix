@@ -29,6 +29,7 @@
 
   catppuccin = {
     enable = true;
+    autoEnable = true;
     flavor = "mocha";
     accent = "blue";
   };
@@ -42,7 +43,7 @@
       QT_IM_MODULE = "cedilla";
       IBUS_ENABLE_SYNC_MODE = "1";
     };
-    stateVersion = "26.05";
+    stateVersion = "26.11";
     packages = with pkgs; [
       lazygit
       dust

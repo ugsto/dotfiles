@@ -1,10 +1,10 @@
 {
   description = "My dotfiles!";
   inputs = {
-    nixpkgs.url = "nixpkgs/nixos-26.05";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur = {
@@ -16,7 +16,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia.url = "github:noctalia-dev/noctalia-shell";
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    catppuccin.url = "github:catppuccin/nix/release-26.11";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
     nvim = {
       url = "path:pkgs/nvim";
@@ -82,7 +82,7 @@
         overlays = [
           nur.overlays.default
           nixgl.overlay
-          (final: prev: {
+          (_final: prev: {
             claude-code = prev.claude-code.override {
               manifest = {
                 version = "2.1.321";
