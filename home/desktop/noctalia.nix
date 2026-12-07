@@ -1,51 +1,10 @@
 {
-  config,
   inputs,
   pkgs,
-  pkgs-custom,
   ...
 }:
 {
   imports = [ inputs.noctalia.homeModules.default ];
-  home.packages = [ pkgs-custom.ai-usagebar ];
-
-  sops.templates."ai-usagebar-config.toml".content = ''
-    [ui]
-    primary = "anthropic"
-
-    [anthropic]
-    enabled = true
-
-    [openai]
-    enabled = true
-
-    [antigravity]
-    enabled = true
-
-    [kimi]
-    enabled = true
-    api_key = "${config.sops.placeholder.kimi_api_key}"
-
-    [zai]
-    enabled = true
-    api_key = "${config.sops.placeholder.zai_api_key}"
-
-    [deepseek]
-    enabled = true
-    api_key = "${config.sops.placeholder.deepseek_api_key}"
-
-    [openrouter]
-    enabled = true
-    api_key = "${config.sops.placeholder.openrouter_api_key}"
-
-    [opencode-go]
-    enabled = true
-    api_key = "${config.sops.placeholder.opencode_api_key}"
-  '';
-
-  xdg.configFile."ai-usagebar/config.toml".source =
-    config.lib.file.mkOutOfStoreSymlink
-      config.sops.templates."ai-usagebar-config.toml".path;
 
   programs.noctalia = {
     enable = true;
@@ -74,7 +33,6 @@
         start = [ "control-center" ];
         center = [ "workspaces" ];
         end = [
-          "ai-usage"
           "clock"
           "bluetooth"
           "network"
@@ -84,13 +42,8 @@
       };
 
       plugins.enabled = [
-        "felipeartur/ai-usagebar"
         "noctalia/screen_recorder"
       ];
-
-      plugin_settings."felipeartur/ai-usagebar" = {
-        refresh_minutes = 5;
-      };
 
       widget = {
         control-center = {
@@ -100,13 +53,6 @@
         workspaces = {
           type = "workspaces";
           hide_unoccupied = false;
-        };
-        ai-usage = {
-          type = "felipeartur/ai-usagebar:bar";
-          vendor = "auto";
-          provider_limit = 2;
-          visualization = "gauge";
-          extras = "countdown";
         };
         clock = {
           type = "clock";

@@ -86,7 +86,6 @@
       pkgs-custom.vastai
       pkgs-custom.google-colab-cli
       pkgs-custom.ai-jail
-      pkgs-custom.ai-usagebar
       pkgs-custom.helium
       pkgs-custom.omnigent
       pkgs-custom.affine-mcp-server
