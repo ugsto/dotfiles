@@ -64,6 +64,7 @@
 
       pkgs-unstable.kaggle
       pkgs-unstable.gh
+      forgejo-cli
 
       yubikey-manager
       btop
