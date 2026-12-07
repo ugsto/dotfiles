@@ -118,4 +118,6 @@
       };
     };
   };
+
+  systemd.user.services.noctalia.Service.KillMode = "process";
 }
