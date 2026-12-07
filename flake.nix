@@ -105,7 +105,6 @@
         google-colab-cli = pkgs.callPackage ./pkgs/by-name/go/google-colab-cli/package.nix { };
         mgccli = pkgs.callPackage ./pkgs/by-name/mg/mgccli/package.nix { };
         helium = pkgs.callPackage ./pkgs/by-name/he/helium/package.nix { };
-        omnigent = pkgs.callPackage ./pkgs/by-name/om/omnigent/package.nix { };
         argocd-agentctl = pkgs.callPackage ./pkgs/by-name/ar/argocd-agentctl/package.nix { };
         affine-mcp-server = pkgs.callPackage ./pkgs/by-name/af/affine-mcp-server/package.nix { };
         solidcraft = pkgs.callPackage ./pkgs/by-name/so/solidcraft/package.nix { };

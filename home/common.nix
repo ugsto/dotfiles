@@ -88,7 +88,6 @@
       pkgs-custom.google-colab-cli
       pkgs-custom.ai-jail
       pkgs-custom.helium
-      pkgs-custom.omnigent
       pkgs-custom.affine-mcp-server
 
       nerd-fonts.fira-code
