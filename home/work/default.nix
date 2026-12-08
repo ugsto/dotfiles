@@ -16,9 +16,7 @@
     glab
     trivy
     crane
-    pkgs-unstable.kind
     pkgs-unstable.doctl
-    pkgs-unstable.k0sctl
     pkgs-unstable.openbao
     pkgs-custom.mgccli
     pkgs-custom.argocd-agentctl

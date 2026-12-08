@@ -73,6 +73,8 @@
       kubectx
       kubernetes-helm
       k9s
+      pkgs-unstable.kind
+      pkgs-unstable.k0sctl
 
       pkgs-unstable.devenv
       pkgs-unstable.nodejs
