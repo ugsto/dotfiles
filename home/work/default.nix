@@ -8,10 +8,6 @@
   imports = [ ../common.nix ];
 
   home.packages = with pkgs; [
-    kubectl
-    kubectx
-    kubernetes-helm
-    k9s
     zoom-us
     pkgs-unstable.drawio
     hcloud

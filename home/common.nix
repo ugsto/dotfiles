@@ -69,6 +69,11 @@
       yubikey-manager
       btop
 
+      kubectl
+      kubectx
+      kubernetes-helm
+      k9s
+
       pkgs-unstable.devenv
       pkgs-unstable.nodejs
       pkgs-unstable.bubblewrap
