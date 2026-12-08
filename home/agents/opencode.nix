@@ -57,7 +57,7 @@ let
     affine = {
       type = "remote";
       inherit (claude.mcpServers.affine) url;
-      oauth.clientId = claude.mcpServers.affine.oauth.clientId;
+      oauth.client_id = claude.mcpServers.affine.oauth.clientId;
     };
 
     openpencil = {
@@ -70,7 +70,19 @@ in
 {
   programs.opencode = {
     enable = true;
-    package = pkgs-unstable.opencode;
+    package =
+      (pkgs.symlinkJoin {
+        name = "opencode-standalone-${pkgs-unstable.opencode.version}";
+        paths = [ pkgs-unstable.opencode ];
+        nativeBuildInputs = [ pkgs.makeWrapper ];
+        postBuild = ''
+          wrapProgram $out/bin/opencode \
+            --add-flags "--standalone"
+        '';
+      })
+      // {
+        inherit (pkgs-unstable.opencode) version meta;
+      };
 
     context = rtkContext + "\n" + lib.removePrefix "@RTK.md\n\n" claude.context;
 
