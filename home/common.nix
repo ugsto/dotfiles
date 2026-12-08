@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   username,
   pkgs-unstable,
@@ -15,6 +14,7 @@
     ./agents/antigravity.nix
     ./agents/claude-code.nix
     ./agents/codex.nix
+    ./agents/opencode.nix
     ./chromium.nix
     ./desktop/gammastep.nix
     ./keepassxc.nix
@@ -115,14 +115,4 @@
 
   programs.fzf.enableBashIntegration = true;
   programs.home-manager.enable = true;
-
-  programs.opencode = {
-    enable = true;
-    package = pkgs-unstable.opencode;
-    settings.mcp.servers.openpencil = {
-      type = "remote";
-      inherit (config.programs.claude-code.mcpServers.openpencil) url;
-      protocol = "legacy";
-    };
-  };
 }
