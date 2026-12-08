@@ -73,6 +73,7 @@
       pkgs-unstable.nodejs
       pkgs-unstable.bubblewrap
       pkgs-unstable.yq-go
+      podman
       (pkgs.symlinkJoin {
         name = "element-desktop-keepassxc";
         paths = [ pkgs-unstable.element-desktop ];
