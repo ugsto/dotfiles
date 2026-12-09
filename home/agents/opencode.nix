@@ -70,19 +70,7 @@ in
 {
   programs.opencode = {
     enable = true;
-    package =
-      (pkgs.symlinkJoin {
-        name = "opencode-standalone-${pkgs-unstable.opencode.version}";
-        paths = [ pkgs-unstable.opencode ];
-        nativeBuildInputs = [ pkgs.makeWrapper ];
-        postBuild = ''
-          wrapProgram $out/bin/opencode \
-            --add-flags "--standalone"
-        '';
-      })
-      // {
-        inherit (pkgs-unstable.opencode) version meta;
-      };
+    package = pkgs-unstable.opencode;
 
     context = rtkContext + "\n" + lib.removePrefix "@RTK.md\n\n" claude.context;
 
