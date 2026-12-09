@@ -90,6 +90,7 @@
             --add-flags "--password-store=gnome-libsecret"
         '';
       })
+      pkgs-unstable.t3code
 
       pkgs-custom.nvim
       pkgs-custom.betterbird
