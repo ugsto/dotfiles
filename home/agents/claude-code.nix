@@ -1,4 +1,5 @@
 {
+  lib,
   pkgs,
   pkgs-unstable,
   ...
@@ -18,6 +19,25 @@ let
     hash = "sha256-f5mnVFXVkaMoahQv5pu5fS0gGV1uaowi/mpJM0gm/I8=";
   };
 
+  mattpocockSkills =
+    (builtins.fromJSON (builtins.readFile "${mattpocock-skills}/.claude-plugin/plugin.json")).skills;
+
+  skillsIn =
+    dir:
+    lib.mapAttrs (name: _: "${dir}/${name}") (
+      lib.filterAttrs (name: type: type == "directory" && builtins.pathExists "${dir}/${name}/SKILL.md") (
+        builtins.readDir dir
+      )
+    );
+
+  # Fan the plugin's skills out individually. Symlinked plugin dirs make Claude
+  # Code reject the manifest's relative skill paths as escaping the plugin.
+  skills =
+    skillsIn ./skills
+    // lib.listToAttrs (
+      map (path: lib.nameValuePair (baseNameOf path) "${mattpocock-skills}/${path}") mattpocockSkills
+    );
+
   telemetryOff = {
     DO_NOT_TRACK = "1";
     DISABLE_TELEMETRY = "1";
@@ -30,7 +50,8 @@ in
     packages = [
       # CLI the 100x skills call; reads its code from the pinned store source and keeps state in ~/.100x.
       (pkgs.writeShellScriptBin "100x" "exec ${pkgs.nodejs}/bin/node ${engineer-100x}/bin/100x.mjs \"\$@\"")
-    ] ++ (with pkgs-unstable; [
+    ]
+    ++ (with pkgs-unstable; [
       rtk
       codegraph
       rust-analyzer
@@ -52,7 +73,7 @@ in
     enable = true;
     package = pkgs-unstable.claude-code;
 
-    skills = ./skills;
+    inherit skills;
 
     context = ''
       @RTK.md
@@ -83,7 +104,6 @@ in
         caveman
         ponytail
         engineer-100x
-        mattpocock-skills
         ;
       rust-analyzer-lsp = "${claude-plugins-official}/plugins/rust-analyzer-lsp";
       typescript-lsp = "${claude-plugins-official}/plugins/typescript-lsp";
@@ -120,6 +140,7 @@ in
     settings = {
       model = "sonnet";
       theme = "dark";
+      autoCompactWindow = 350000;
       skipDangerousModePermissionPrompt = true;
       agentPushNotifEnabled = true;
       env = telemetryOff;

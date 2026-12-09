@@ -12,11 +12,14 @@ def main(config_path, settings_path):
     config = tomlkit.parse(original)
     settings = json.loads(settings_path.read_text())
 
-    for table_name, entries in settings.items():
-        table = config.setdefault(table_name, tomlkit.table())
-        for key, value in entries.items():
-            if table.get(key) != value:
-                table[key] = value
+    for key, value in settings.items():
+        if isinstance(value, dict):
+            table = config.setdefault(key, tomlkit.table())
+            for subkey, subvalue in value.items():
+                if table.get(subkey) != subvalue:
+                    table[subkey] = subvalue
+        elif config.get(key) != value:
+            config[key] = value
 
     updated = tomlkit.dumps(config)
     if updated == original:

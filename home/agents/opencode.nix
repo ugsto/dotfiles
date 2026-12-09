@@ -27,7 +27,7 @@ let
     (builtins.fromJSON (builtins.readFile "${mattpocock-skills}/.claude-plugin/plugin.json")).skills;
 
   skills =
-    skillsIn claude.skills
+    skillsIn ./skills
     // skillsIn "${caveman}/skills"
     // skillsIn "${ponytail}/skills"
     // skillsIn "${engineer-100x}/skills"

@@ -28,7 +28,7 @@ let
     (builtins.fromJSON (builtins.readFile "${mattpocock-skills}/.claude-plugin/plugin.json")).skills;
 
   skills =
-    skillsIn claude.skills
+    skillsIn ./skills
     // skillsIn "${caveman}/skills"
     // skillsIn "${ponytail}/skills"
     // skillsIn "${engineer-100x}/skills"
@@ -86,6 +86,7 @@ let
 
   settings = pkgs.writeText "codex-dotfiles.json" (
     builtins.toJSON {
+      model_auto_compact_token_limit = 350000;
       analytics.enabled = false;
       feedback.enabled = false;
       mcp_servers = mcpServers;
