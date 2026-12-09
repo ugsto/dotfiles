@@ -91,6 +91,7 @@
         '';
       })
       pkgs-unstable.t3code
+      pkgs-custom.t3-browser
 
       pkgs-custom.nvim
       pkgs-custom.betterbird
