@@ -73,7 +73,10 @@ let
   '';
 in
 {
-  home.packages = [ pkgs-unstable.antigravity-cli ];
+  home.packages = [
+    pkgs-unstable.antigravity-cli
+    pkgs-custom.antigravity-acp
+  ];
 
   home.file = {
     ".gemini/GEMINI.md".text = rtkContext + "\n" + lib.removePrefix "@RTK.md\n\n" claude.context;

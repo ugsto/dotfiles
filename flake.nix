@@ -115,6 +115,7 @@
         t3-browser = pkgs.callPackage ./pkgs/by-name/t3/t3-browser/package.nix {
           inherit (pkgs-unstable) t3code;
         };
+        antigravity-acp = pkgs.callPackage ./pkgs/by-name/an/antigravity-acp/package.nix { };
       };
     in
     {
